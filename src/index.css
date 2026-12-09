@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-obsidian-canvas: #080A09;
+  --color-obsidian-surface: #101211;
+  --color-obsidian-elevated: #1A1C1A;
+  --color-obsidian-border: #30332E;
+  --color-ivory-primary: #F3EEDF;
+  --color-ivory-secondary: #A8ACA3;
+  --color-ivory-muted: #82877D;
+  --color-signal-orange: #FF790F;
+  --color-sovereign-green: #164E3F;
+  --color-soft-mint: #87C9AB;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #080A09;
+    color: #F3EEDF;
+    font-family: var(--font-sans);
+    letter-spacing: 0.008em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--font-mono);
+  }
+
+  /* Precision scrollbars on dark obsidian */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #30332E transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: #30332E;
+    border-radius: 3px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: #454A42;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}

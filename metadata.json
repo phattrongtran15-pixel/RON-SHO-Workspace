@@ -1,0 +1,6 @@
+{
+  "name": "RON-SHO Workspace",
+  "description": "Headless single-window sovereign AI command center for multi-provider orchestration, reasoning traces, and live work ledger inspection.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
