@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -18,12 +19,30 @@
 }
 
 @layer base {
+  :root {
+    --rs-canvas: #F4F2EC;
+    --rs-text: #111312;
+    --rs-scrollbar: #C9C5B9;
+    --rs-scrollbar-hover: #9C988D;
+  }
+
+  :root.dark {
+    --rs-canvas: #080A09;
+    --rs-text: #F3EEDF;
+    --rs-scrollbar: #30332E;
+    --rs-scrollbar-hover: #454A42;
+  }
+
+  html[data-density="compact"] {
+    font-size: 14.5px;
+  }
+
   html,
   body,
   #root {
     height: 100%;
-    background-color: #080A09;
-    color: #F3EEDF;
+    background-color: var(--rs-canvas);
+    color: var(--rs-text);
     font-family: var(--font-sans);
     letter-spacing: 0.008em;
   }
@@ -41,10 +60,10 @@
     font-family: var(--font-mono);
   }
 
-  /* Precision scrollbars on dark obsidian */
+  /* Precision scrollbars */
   * {
     scrollbar-width: thin;
-    scrollbar-color: #30332E transparent;
+    scrollbar-color: var(--rs-scrollbar) transparent;
   }
 
   *::-webkit-scrollbar {
@@ -57,12 +76,12 @@
   }
 
   *::-webkit-scrollbar-thumb {
-    background-color: #30332E;
+    background-color: var(--rs-scrollbar);
     border-radius: 3px;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background-color: #454A42;
+    background-color: var(--rs-scrollbar-hover);
   }
 }
 
@@ -72,4 +91,12 @@
 
 .text-balance {
   text-wrap: balance;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

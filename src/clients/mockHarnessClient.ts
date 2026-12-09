@@ -19,9 +19,9 @@ import { resolveHarnessBaseUrl } from "../contracts/harness";
 
 const SEED_WORKSPACES: WorkspaceDescriptor[] = [
   {
-    workspace_id: "ws-ron-sho-core",
-    name: "ron-sho-core",
-    repo_path: "~/src/ron-sho-core",
+    workspace_id: "ws-ronsho-aios",
+    name: "RONSHO-AIOS",
+    repo_path: "~/src/ronsho-aios",
     default_branch: "wave-1a-mvp",
     branches: ["wave-1a-mvp", "main", "feat/sse-cancel", "ops/tailscale-proxy"],
     files: [
@@ -34,9 +34,9 @@ const SEED_WORKSPACES: WorkspaceDescriptor[] = [
     ],
   },
   {
-    workspace_id: "ws-sovereign-mesh",
-    name: "sovereign-mesh",
-    repo_path: "~/src/sovereign-mesh",
+    workspace_id: "ws-control-hub-v3",
+    name: "Control Hub V3",
+    repo_path: "~/src/control-hub-v3",
     default_branch: "main",
     branches: ["main", "feat/work-ledger", "fix/failover-backoff"],
     files: [
@@ -47,9 +47,9 @@ const SEED_WORKSPACES: WorkspaceDescriptor[] = [
     ],
   },
   {
-    workspace_id: "ws-tailscale-edge",
-    name: "tailscale-edge",
-    repo_path: "~/src/tailscale-edge",
+    workspace_id: "ws-personal-ops",
+    name: "Personal Ops",
+    repo_path: "~/src/personal-ops",
     default_branch: "prod-gateway",
     branches: ["prod-gateway", "staging", "feat/mobile-viewport"],
     files: [
@@ -155,49 +155,67 @@ const SEED_QUOTA: ProviderQuota[] = [
   },
 ];
 
+function minutesAgoIso(minutes: number): string {
+  return new Date(Date.now() - minutes * 60_000).toISOString();
+}
+
 function createSeedSessions(): WorkspaceSession[] {
   return [
     {
       session_id: "sess-w1a-sse-contract",
       work_id: "WRK-2026-0418",
       title: "SSE Keep-Alive & Pre-Start Cancel Contract",
-      workspace_id: "ws-ron-sho-core",
+      workspace_id: "ws-ronsho-aios",
       branch: "wave-1a-mvp",
       mode: "plan",
       model_id: "auto",
       saved: true,
       status: "DONE",
       room_id: "room-alpha-01",
-      created_at_utc: "2026-12-08T14:12:00Z",
-      updated_at_utc: "2026-12-08T14:18:22Z",
+      created_at_utc: minutesAgoIso(18),
+      updated_at_utc: minutesAgoIso(2),
+    },
+    {
+      session_id: "sess-w1a-aios-router",
+      work_id: "WRK-2026-0417",
+      title: "Harness Quota Circuit Breaker Spec",
+      workspace_id: "ws-ronsho-aios",
+      branch: "feat/sse-cancel",
+      mode: "ask",
+      model_id: "gemini-2.5-flash-free",
+      saved: false,
+      status: "DONE",
+      room_id: null,
+      created_at_utc: minutesAgoIso(320),
+      updated_at_utc: minutesAgoIso(240),
     },
     {
       session_id: "sess-w1a-failover",
       work_id: "WRK-2026-0419",
       title: "Quota Saver Failover Ladder Audit",
-      workspace_id: "ws-sovereign-mesh",
+      workspace_id: "ws-control-hub-v3",
       branch: "main",
       mode: "ask",
       model_id: "gemini-2.5-pro-free",
       saved: false,
       status: "DONE",
       room_id: null,
-      created_at_utc: "2026-12-08T14:40:00Z",
-      updated_at_utc: "2026-12-08T14:44:10Z",
+      created_at_utc: minutesAgoIso(290),
+      updated_at_utc: minutesAgoIso(245),
     },
     {
       session_id: "sess-w1a-tailscale",
       work_id: "WRK-2026-0420",
       title: "Caddy X-Accel-Buffering & Mobile Tailscale",
-      workspace_id: "ws-tailscale-edge",
+      workspace_id: "ws-personal-ops",
       branch: "prod-gateway",
       mode: "ask",
       model_id: "deepseek/deepseek-r1:free",
       saved: true,
       status: "IN_PROCESS",
       room_id: "room-edge-02",
-      created_at_utc: "2026-12-08T15:05:00Z",
-      updated_at_utc: "2026-12-08T15:11:45Z",
+      created_at_utc: minutesAgoIso(60 * 50),
+      updated_at_utc: minutesAgoIso(60 * 48),
     },
   ];
 }

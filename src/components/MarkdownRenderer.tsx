@@ -160,7 +160,7 @@ function renderInline(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="px-1.5 py-0.5 rounded bg-[#1A1C1A] border border-[#30332E] text-[0.86em] font-mono text-[#F3EEDF]"
+          className="px-1.5 py-0.5 rounded bg-[#1A1C1A] border border-[#30332E] text-[0.85em] font-mono text-[#F3EEDF] [overflow-wrap:anywhere] break-words"
         >
           {part.slice(1, -1)}
         </code>
@@ -193,7 +193,7 @@ function renderInline(text: string): React.ReactNode[] {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#87C9AB] underline decoration-[#87C9AB]/40 hover:decoration-[#87C9AB] transition-colors"
+            className="text-[#87C9AB] underline decoration-[#87C9AB]/40 hover:decoration-[#87C9AB] transition-colors [overflow-wrap:anywhere]"
           >
             {label}
           </a>
@@ -220,7 +220,7 @@ const CodeBlock: React.FC<{ lang: string; code: string }> = ({ lang, code }) => 
   };
 
   return (
-    <div className="my-3 rounded-lg border border-[#30332E] bg-[#080A09] overflow-hidden">
+    <div className="my-3 rounded-lg border border-[#30332E] bg-[#080A09] overflow-hidden max-w-full">
       <div className="px-3 py-1.5 bg-[#101211] border-b border-[#30332E] flex items-center justify-between gap-2">
         <span className="text-[11px] font-mono text-[#82877D]">{lang}</span>
         <button
@@ -242,7 +242,7 @@ const CodeBlock: React.FC<{ lang: string; code: string }> = ({ lang, code }) => 
           )}
         </button>
       </div>
-      <pre className="p-3 overflow-x-auto text-[12.5px] leading-relaxed font-mono text-[#E5E1D4]">
+      <pre className="p-3 overflow-x-auto text-[12px] sm:text-[12.5px] leading-relaxed font-mono text-[#E5E1D4]">
         <code>{code}</code>
       </pre>
     </div>
@@ -253,7 +253,7 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
   const blocks = parseBlocks(content);
 
   return (
-    <div className="space-y-2.5 text-[14.5px] leading-[1.65] text-[#DFDCD0]">
+    <div className="min-w-0 max-w-full space-y-2.5 text-[14px] sm:text-[14.5px] leading-[1.65] text-[#DFDCD0] break-words">
       {blocks.map((block, index) => {
         switch (block.type) {
           case "heading": {
